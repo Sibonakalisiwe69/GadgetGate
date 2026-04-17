@@ -21,8 +21,8 @@ public class CartPage {
         this.wait = new WaitUtils(driver);
     }
 
-    public void getOrderPreview() {//
-        wait.waitForElementClickable(orderPreview).click();//
+    public void getOrderPreview() {
+        wait.waitForElementClickable(orderPreview).click();
     }
 
     public void clickShippingOption() {

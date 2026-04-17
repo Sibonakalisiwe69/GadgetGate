@@ -16,6 +16,7 @@ public class ProductPage {
     // private final By Iphone = By.xpath("//option[contains(text(),'Apple')]");
     By previewImage = By.xpath("//img[@alt='Apple phone']");
     By storage = By.id("storage-128GB");
+
     By unitPrice = By.id("unit-price-value");
     By colorDropdown = By.id("color");
     // private By Blue=By.xpath("//option[contains(text(),'Blue')]");
@@ -44,7 +45,7 @@ public class ProductPage {
         wait.waitForElementClickable(DeviceType).click();// Click on the device type dropdown to open it
         wait.waitForElementClickable(
                 By.xpath("//option[normalize-space()='" + deviceType + "']")
-        ).click();// Click on the option that matches the provided device type (e.g., "Phone")
+        ).click();
     }
 
     public void selectBrand(String brand) {
@@ -62,6 +63,7 @@ public class ProductPage {
         wait.waitForElementClickable(storage).click();
     }
 
+
     public String getUnitPrice() {
         return wait.waitForElementVisible(unitPrice).getText();
     }
@@ -70,7 +72,7 @@ public class ProductPage {
         wait.waitForElementClickable(colorDropdown).click();// Click on the color dropdown to open it
         wait.waitForElementClickable(
                 By.xpath("//option[@value='" + color.toLowerCase() + "']")
-        ).click();// Click on the option that matches the provided color (e.g., "Blue")
+        ).click();
     }
 
     public void enterQuantity(String quantity) {
@@ -100,45 +102,3 @@ public class ProductPage {
 }
 
 
-    /*public void buyGadget() {
-        wait.waitForElementClickable(WebAutoAdvance).click();
-        String title = wait.waitForElementVisible(productTitle).getText();
-        assert title.equals("Inventory Form");
-        wait.waitForElementClickable(DeviceType).click();
-        wait.waitForElementClickable(Phone).click();
-        wait.waitForElementClickable(Brand).click();
-        wait.waitForElementClickable(Iphone).click();
-        String devicePreview=wait.waitForElementVisible(previewImage).getAttribute("alt");//
-        assert Objects.equals(devicePreview, "Apple phone");
-        wait.waitForElementClickable(storage).click();
-        String price = wait.waitForElementVisible(unitPrice).getText();
-        assert price.equals("R480.00");
-        wait.waitForElementClickable(color).click();
-        wait.waitForElementClickable(Blue).click();
-        String selectedColor = wait.waitForElementVisible(Blue).getAttribute("value");
-        assert Objects.equals(selectedColor, "blue"); //
-        //wait.waitForElementClickable(Quantity).sendKeys("2");
-        WebElement quantityField = wait.waitForElementClickable(Quantity);
-        quantityField.clear();      // Clear any existing value
-        quantityField.sendKeys("2"); // Send only "2"
-        String subtotal = wait.waitForElementVisible(Subtotal).getText();
-        assert subtotal.equals("R960.00");
-        wait.waitForElementClickable(address).sendKeys("123 Main Street");
-        assert wait.waitForElementVisible(address).getAttribute("value").equals("123 Main Street");
-        wait.waitForElementClickable(Submit).click();
-
-
-
-
-    }
-
-}
-
-
-/*Null-safe check using Objects.equals
-      if (!Objects.equals(devicePreview, "Apple phone")) {// Check if the device preview is not "Apple phone"
-        throw new AssertionError(
-                    "Expected device to be 'Apple phone' but found: " + devicePreview // Throw an assertion error if the device preview does not match the expected value
-);
-        }
-      */

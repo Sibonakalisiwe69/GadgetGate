@@ -8,13 +8,13 @@ public class BaseTest {
 
  @BeforeMethod
     public void setUp() {
-        driver = BrowserFactory.startBrowser("chrome", "https://ndosisimplifiedautomation.vercel.app/");
-        driver.manage().window().maximize();
+        driver = BrowserFactory.startBrowser("chrome", "https://ndosisimplifiedautomation.vercel.app/");//
+        driver.manage().window().maximize();// Maximize the browser window
 
     }
 
     @AfterMethod
-    public void tearDown() {
-        BrowserFactory.closeBrowser();
+    public void tearDown() {// Clean up and close the browser after each test
+        BrowserFactory.closeBrowser();//
     }
 }

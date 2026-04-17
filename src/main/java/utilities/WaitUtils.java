@@ -19,6 +19,10 @@ public class WaitUtils {
     public WebElement waitForElementClickable(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
+
+    public WebElement until(ExpectedCondition<WebElement> webElementExpectedCondition) {
+        return wait.until(webElementExpectedCondition);
+    }
     // <<< Add this method for small pauses >>>
     public void waitMillis(long millis) {
         try {
@@ -27,6 +31,7 @@ public class WaitUtils {
             Thread.currentThread().interrupt();
         }
     }
+
 
 
 }
